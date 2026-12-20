@@ -1,6 +1,6 @@
 package com.example.os.ui.components
 
-import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -14,9 +14,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,8 +27,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,9 +36,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
+import com.example.R
 import com.example.os.model.BuiltInAppId
 import com.example.os.model.InstalledAndroidApp
-import com.example.ui.theme.*
+import com.example.ui.theme.IosRed
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -194,68 +192,19 @@ fun IosBuiltInSquircleIcon(
     val shape = RoundedCornerShape(size * 0.24f)
 
     when (appId) {
-        BuiltInAppId.PHONE -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF5DF06E), Color(0xFF28CD41)),
-            icon = Icons.Rounded.Call,
-            tint = Color.White,
-            size = size,
-            contentDescription = "Phone"
-        )
-
-        BuiltInAppId.FACETIME -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF5AF070), Color(0xFF24C13D)),
-            icon = Icons.Rounded.Videocam,
-            tint = Color.White,
-            size = size,
-            contentDescription = "FaceTime"
-        )
-
-        BuiltInAppId.MESSAGES -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF63F275), Color(0xFF27CD41)),
-            icon = Icons.Rounded.ChatBubble,
-            tint = Color.White,
-            size = size,
-            contentDescription = "Messages"
-        )
-
-        BuiltInAppId.MUSIC -> GradientVectorSquircle(
-            colors = listOf(Color(0xFFFA586A), Color(0xFFFA233B)),
-            icon = Icons.Rounded.MusicNote,
-            tint = Color.White,
-            size = size,
-            contentDescription = "Music"
-        )
-
-        BuiltInAppId.SAFARI -> {
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .shadow(4.dp, shape)
-                    .clip(shape)
-                    .background(Color.White),
-                contentAlignment = Alignment.Center
-            ) {
-                Canvas(modifier = Modifier.size(size * 0.8f)) {
-                    drawCircle(
-                        brush = Brush.verticalGradient(listOf(Color(0xFF36BFFA), Color(0xFF007AFF)))
-                    )
-                    // Compass needle
-                    drawLine(
-                        color = Color(0xFFFF3B30),
-                        start = center,
-                        end = Offset(center.x + this.size.width * 0.22f, center.y - this.size.height * 0.22f),
-                        strokeWidth = 5f
-                    )
-                    drawLine(
-                        color = Color.White,
-                        start = center,
-                        end = Offset(center.x - this.size.width * 0.22f, center.y + this.size.height * 0.22f),
-                        strokeWidth = 5f
-                    )
-                    drawCircle(color = Color.White, radius = 4f)
-                }
-            }
-        }
+        BuiltInAppId.PHONE -> VectorSquircleDrawable(R.drawable.ic_os_phone, "Phone", size)
+        BuiltInAppId.FACETIME -> VectorSquircleDrawable(R.drawable.ic_os_facetime, "FaceTime", size)
+        BuiltInAppId.MESSAGES -> VectorSquircleDrawable(R.drawable.ic_os_messages, "Messages", size)
+        BuiltInAppId.MUSIC -> VectorSquircleDrawable(R.drawable.ic_os_music, "Music", size)
+        BuiltInAppId.SAFARI -> VectorSquircleDrawable(R.drawable.ic_os_safari, "Safari", size)
+        BuiltInAppId.CAMERA -> VectorSquircleDrawable(R.drawable.ic_os_camera, "Camera", size)
+        BuiltInAppId.MAIL -> VectorSquircleDrawable(R.drawable.ic_os_mail, "Mail", size)
+        BuiltInAppId.REMINDERS -> VectorSquircleDrawable(R.drawable.ic_os_reminders, "Reminders", size)
+        BuiltInAppId.WEATHER -> VectorSquircleDrawable(R.drawable.ic_os_weather, "Weather", size)
+        BuiltInAppId.APP_STORE -> VectorSquircleDrawable(R.drawable.ic_os_app_store, "App Store", size)
+        BuiltInAppId.MAPS -> VectorSquircleDrawable(R.drawable.ic_os_maps, "Maps", size)
+        BuiltInAppId.CALCULATOR -> VectorSquircleDrawable(R.drawable.ic_os_calculator, "Calculator", size)
+        BuiltInAppId.SETTINGS -> VectorSquircleDrawable(R.drawable.ic_os_settings, "Settings", size)
 
         BuiltInAppId.CALENDAR -> {
             Column(
@@ -315,22 +264,6 @@ fun IosBuiltInSquircleIcon(
             }
         }
 
-        BuiltInAppId.CAMERA -> GradientVectorSquircle(
-            colors = listOf(Color(0xFFE5E5EA), Color(0xFFC7C7CC)),
-            icon = Icons.Rounded.PhotoCamera,
-            tint = Color(0xFF1C1C1E),
-            size = size,
-            contentDescription = "Camera"
-        )
-
-        BuiltInAppId.MAIL -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF42A5F5), Color(0xFF007AFF)),
-            icon = Icons.Rounded.Email,
-            tint = Color.White,
-            size = size,
-            contentDescription = "Mail"
-        )
-
         BuiltInAppId.NOTES -> {
             Column(
                 modifier = Modifier
@@ -362,14 +295,6 @@ fun IosBuiltInSquircleIcon(
                 }
             }
         }
-
-        BuiltInAppId.REMINDERS -> GradientVectorSquircle(
-            colors = listOf(Color(0xFFFFFFFF), Color(0xFFF2F2F7)),
-            icon = Icons.Rounded.FormatListBulleted,
-            tint = IosBlue,
-            size = size,
-            contentDescription = "Reminders"
-        )
 
         BuiltInAppId.CLOCK -> {
             Box(
@@ -403,95 +328,23 @@ fun IosBuiltInSquircleIcon(
                 }
             }
         }
-
-        BuiltInAppId.WEATHER -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF38BDF8), Color(0xFF1D4ED8)),
-            icon = Icons.Rounded.WbSunny,
-            tint = Color(0xFFFFD60A),
-            size = size,
-            contentDescription = "Weather"
-        )
-
-        BuiltInAppId.APP_STORE -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF40B3FF), Color(0xFF007AFF)),
-            icon = Icons.Rounded.DesignServices,
-            tint = Color.White,
-            size = size,
-            contentDescription = "App Store"
-        )
-
-        BuiltInAppId.MAPS -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF5CE186), Color(0xFF0EA5E9)),
-            icon = Icons.Rounded.Map,
-            tint = Color.White,
-            size = size,
-            contentDescription = "Maps"
-        )
-
-        BuiltInAppId.CALCULATOR -> GradientVectorSquircle(
-            colors = listOf(Color(0xFF3A3A3C), Color(0xFF1C1C1E)),
-            icon = Icons.Rounded.Calculate,
-            tint = IosOrange,
-            size = size,
-            contentDescription = "Calculator"
-        )
-
-        BuiltInAppId.SETTINGS -> {
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .shadow(4.dp, shape)
-                    .clip(shape)
-                    .background(
-                        Brush.verticalGradient(listOf(Color(0xFFA1A1AA), Color(0xFF52525B)))
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Canvas(modifier = Modifier.size(size * 0.72f)) {
-                    drawCircle(
-                        color = Color(0xFF27272A),
-                        radius = this.size.minDimension * 0.44f,
-                        style = Stroke(width = 6f)
-                    )
-                    drawCircle(
-                        color = Color(0xFFE4E4E7),
-                        radius = this.size.minDimension * 0.28f,
-                        style = Stroke(width = 5f)
-                    )
-                }
-                Icon(
-                    imageVector = Icons.Rounded.Settings,
-                    contentDescription = "Settings",
-                    tint = Color(0xFFF4F4F5),
-                    modifier = Modifier.size(size * 0.56f)
-                )
-            }
-        }
     }
 }
 
 @Composable
-private fun GradientVectorSquircle(
-    colors: List<Color>,
-    icon: ImageVector,
-    tint: Color,
-    size: Dp,
-    contentDescription: String
+private fun VectorSquircleDrawable(
+    @DrawableRes resId: Int,
+    contentDescription: String,
+    size: Dp
 ) {
     val shape = RoundedCornerShape(size * 0.24f)
-    Box(
+    Image(
+        painter = painterResource(id = resId),
+        contentDescription = contentDescription,
+        contentScale = ContentScale.Crop,
         modifier = Modifier
             .size(size)
             .shadow(4.dp, shape)
             .clip(shape)
-            .background(Brush.verticalGradient(colors)),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier = Modifier.size(size * 0.56f)
-        )
-    }
+    )
 }

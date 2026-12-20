@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FF1C1C1E" android:pathData="M0,0h108v108h-108z" />
+    <!-- Top readout bar -->
+    <path android:fillColor="#FF2C2C2E" android:pathData="M18,16h72a6,6 0 0,1 6,6v16a6,6 0 0,1 -6,6H18a6,6 0 0,1 -6,-6V22a6,6 0 0,1 6,-6z" />
+    <!-- Buttons -->
+    <path android:fillColor="#FF636366" android:pathData="M26,53A9,9 0 1,1 25.99,53Z" />
+    <path android:fillColor="#FF636366" android:pathData="M50,53A9,9 0 1,1 49.99,53Z" />
+    <path android:fillColor="#FFFF9500" android:pathData="M78,53A9,9 0 1,1 77.99,53Z" />
+    <path android:fillColor="#FF3A3A3C" android:pathData="M26,75A9,9 0 1,1 25.99,75Z" />
+    <path android:fillColor="#FF3A3A3C" android:pathData="M50,75A9,9 0 1,1 49.99,75Z" />
+    <path android:fillColor="#FFFF9500" android:pathData="M78,75A9,9 0 1,1 77.99,75Z" />
+</vector>

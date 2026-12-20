@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M0,0h108v108h-108z" />
+    <path android:pathData="M54,11A43,43 0 1,1 53.99,11Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="11"
+                android:endX="54"
+                android:endY="97"
+                android:type="linear">
+                <item android:color="#FF3BC4FF" android:offset="0.0" />
+                <item android:color="#FF006EFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Compass outer tick ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#AAFFFFFF"
+        android:strokeWidth="2.2"
+        android:pathData="M54,16A38,38 0 1,1 53.99,16Z" />
+    <!-- Red NE needle half -->
+    <path
+        android:fillColor="#FFFF3B30"
+        android:pathData="M78,30L58.5,58.5L49.5,49.5Z" />
+    <!-- White SW needle half -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,78L49.5,49.5L58.5,58.5Z" />
+    <!-- Center pin -->
+    <path
+        android:fillColor="#FFE5E5EA"
+        android:pathData="M54,51A3,3 0 1,1 53.99,51Z" />
+</vector>

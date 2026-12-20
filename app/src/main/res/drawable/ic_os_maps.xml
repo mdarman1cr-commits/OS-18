@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFF2F2F7" android:pathData="M0,0h108v108h-108z" />
+    <!-- Park green quadrant -->
+    <path android:fillColor="#FF86EFAC" android:pathData="M0,0h52v52h-52z" />
+    <!-- Pink highway strip -->
+    <path android:fillColor="#FFF472B6" android:pathData="M0,48h108v14h-108z" />
+    <!-- Yellow road -->
+    <path android:fillColor="#FFFDE047" android:pathData="M48,0h14v108h-14z" />
+    <!-- Blue navigation circle -->
+    <path android:fillColor="#FF007AFF" android:pathData="M75,47A18,18 0 1,1 74.99,47Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M75,55L83,74L75,69L67,74Z" />
+</vector>
