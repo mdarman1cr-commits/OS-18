@@ -255,6 +255,23 @@ class OsViewModel(application: Application) : AndroidViewModel(application) {
             systemBridge.openAndroidSystemSettings(Settings.ACTION_SETTINGS)
             return
         }
+        val nativeMappedApps = setOf(
+            BuiltInAppId.CAMERA,
+            BuiltInAppId.PHOTOS,
+            BuiltInAppId.SAFARI,
+            BuiltInAppId.MESSAGES,
+            BuiltInAppId.MUSIC,
+            BuiltInAppId.CALENDAR,
+            BuiltInAppId.MAIL,
+            BuiltInAppId.CALCULATOR,
+            BuiltInAppId.CLOCK,
+            BuiltInAppId.MAPS,
+            BuiltInAppId.APP_STORE
+        )
+        if (appId in nativeMappedApps) {
+            val launched = systemBridge.launchNativeEquivalent(appId, _uiState.value.installedAndroidApps)
+            if (launched) return
+        }
         _uiState.update {
             it.copy(
                 stage = OsStage.HOME,

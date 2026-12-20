@@ -55,7 +55,7 @@ fun HomeScreen(
         modifier = modifier
             .fillMaxSize()
             .statusBarsPadding()
-            .padding(top = 48.dp)
+            .padding(top = 52.dp)
             .navigationBarsPadding()
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -227,59 +227,6 @@ private fun PrimaryHomePage(
                 onClick = { tile.builtInAppId?.let(onOpenBuiltInApp) },
                 onLongClick = { onSetJiggleMode(true) }
             )
-        }
-
-        // Quick Test Call & Android Apps Hint Tile
-        item(span = { GridItemSpan(4) }) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Color.Black.copy(alpha = 0.28f))
-                    .clickable(onClick = onTriggerIncomingCallDemo)
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
-                    .testTag("test_incoming_call_banner"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(34.dp)
-                            .clip(CircleShape)
-                            .background(IosGreen),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.PhoneInTalk,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    Column {
-                        Text(
-                            text = "Simulate Incoming iPhone Call",
-                            color = Color.White,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Text(
-                            text = "Try Slide to Answer & Dynamic Island live call",
-                            color = Color.White.copy(alpha = 0.78f),
-                            fontSize = 11.sp
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.8f)
-                )
-            }
         }
     }
 }
@@ -589,7 +536,7 @@ private fun WeatherHomeWidget(onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(152.dp)
+            .defaultMinSize(minHeight = 146.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(
                 Brush.verticalGradient(listOf(Color(0xFF2B6CB0), Color(0xFF1A4B8C)))
@@ -602,34 +549,38 @@ private fun WeatherHomeWidget(onClick: () -> Unit) {
             Text(
                 text = "Darbhanga",
                 color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1
             )
             Text(
                 text = "24°",
                 color = Color.White,
-                fontSize = 40.sp,
+                fontSize = 36.sp,
                 fontWeight = FontWeight.Light,
-                lineHeight = 42.sp
+                lineHeight = 38.sp
             )
         }
+        Spacer(modifier = Modifier.height(6.dp))
         Column {
             Icon(
                 imageVector = Icons.Rounded.WbSunny,
                 contentDescription = "Sunny",
                 tint = Color(0xFFFFD60A),
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(16.dp)
             )
             Text(
                 text = "Mostly Sunny",
                 color = Color.White,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1
             )
             Text(
                 text = "H:28°  L:16°",
                 color = Color.White.copy(alpha = 0.85f),
-                fontSize = 11.sp
+                fontSize = 11.sp,
+                maxLines = 1
             )
         }
     }
@@ -644,7 +595,7 @@ private fun CalendarHomeWidget(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(152.dp)
+            .defaultMinSize(minHeight = 146.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(Color.White)
             .clickable(onClick = onClick)
@@ -661,16 +612,17 @@ private fun CalendarHomeWidget(
             Text(
                 text = dayNum,
                 color = Color(0xFF111113),
-                fontSize = 36.sp,
+                fontSize = 34.sp,
                 fontWeight = FontWeight.Light,
-                lineHeight = 38.sp
+                lineHeight = 36.sp
             )
         }
+        Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = "No more events\ntoday",
             color = Color(0xFF6C6C70),
-            fontSize = 12.sp,
-            lineHeight = 16.sp
+            fontSize = 11.5.sp,
+            lineHeight = 15.sp
         )
     }
 }

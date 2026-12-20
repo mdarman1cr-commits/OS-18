@@ -20,7 +20,9 @@ import android.os.StatFs
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.provider.AlarmClock
 import android.provider.ContactsContract
+import android.provider.MediaStore
 import android.provider.Settings
 import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
@@ -132,7 +134,7 @@ class AndroidSystemBridge(private val context: Context) {
             .distinctBy { it.activityInfo.packageName }
             .map { info ->
                 val pkg = info.activityInfo.packageName
-                val label = info.loadLabel(pm)?.toString()?.takeIf { it.isNotBlank() } ?: pkg
+                val label = info.loadLabel(pm).toString().takeIf { it.isNotBlank() } ?: pkg
                 val drawable = runCatching { info.loadIcon(pm) }.getOrNull()
                 val appCategory = classifyPackage(pkg, label, info.activityInfo.applicationInfo)
                 val mappedBuiltIn = mapPackageToIosStyle(pkg, label)
@@ -174,6 +176,9 @@ class AndroidSystemBridge(private val context: Context) {
             lower.containsAny("deskclock", "clock") -> BuiltInAppId.CLOCK
             lower.contains("maps") -> BuiltInAppId.MAPS
             lower.contains("vending") -> BuiltInAppId.APP_STORE
+            lower.containsAny("gmail", "gm", "email") -> BuiltInAppId.MAIL
+            lower.containsAny("music", "spotify", "ytmusic") -> BuiltInAppId.MUSIC
+            lower.containsAny("keep", "notes") -> BuiltInAppId.NOTES
             else -> null
         }
     }
@@ -201,6 +206,35 @@ class AndroidSystemBridge(private val context: Context) {
             } else {
                 false
             }
+        }.getOrDefault(false)
+    }
+
+    fun launchNativeEquivalent(appId: BuiltInAppId, installedApps: List<InstalledAndroidApp>): Boolean {
+        // 1. Try matching an installed Android app package directly
+        val matched = installedApps.firstOrNull { it.mappedBuiltInId == appId }
+        if (matched != null && launchAndroidApp(matched.packageName)) {
+            return true
+        }
+
+        // 2. Fallback to standard Android system category / action intents
+        val intent = when (appId) {
+            BuiltInAppId.CAMERA -> Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)
+            BuiltInAppId.PHOTOS -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)
+            BuiltInAppId.SAFARI -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)
+            BuiltInAppId.MESSAGES -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING)
+            BuiltInAppId.MUSIC -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)
+            BuiltInAppId.CALENDAR -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR)
+            BuiltInAppId.MAIL -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL)
+            BuiltInAppId.CALCULATOR -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALCULATOR)
+            BuiltInAppId.MAPS -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MAPS)
+            BuiltInAppId.CLOCK -> Intent(AlarmClock.ACTION_SHOW_ALARMS)
+            BuiltInAppId.APP_STORE -> return launchAndroidApp("com.android.vending")
+            else -> return false
+        }
+        return runCatching {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+            true
         }.getOrDefault(false)
     }
 

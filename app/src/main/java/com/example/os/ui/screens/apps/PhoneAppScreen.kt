@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.PhoneCallback
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -147,7 +148,7 @@ fun PhoneAppScreen(
                                 modifier = Modifier.testTag("phone_incoming_demo_btn")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.PhoneCallback,
+                                    imageVector = Icons.AutoMirrored.Rounded.PhoneCallback,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
