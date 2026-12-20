@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">OS 18 Launcher</string>
+    <string name="unlock_hint">Swipe up to unlock</string>
+    <string name="onboarding_title">Hello</string>
+    <string name="onboarding_subtitle">Transform your Android experience into an effortless OS 18 interface.</string>
+    <string name="grant_permissions">Allow Permissions &amp; Start OS</string>
+    <string name="set_default_launcher">Set as Default Home OS</string>
+    <string name="slide_to_answer">slide to answer</string>
+    <string name="app_library_search">App Library</string>
+</resources>

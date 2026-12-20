@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer smartphone chassis inside 66dp safe zone (21..87) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,27 L66,27 A6,6 0 0,1 72,33 L72,75 A6,6 0 0,1 66,81 L42,81 A6,6 0 0,1 36,75 L36,33 A6,6 0 0,1 42,27 Z" />
+    <!-- Inner screen cutout -->
+    <path
+        android:fillColor="#11389A"
+        android:pathData="M43,30 L65,30 A3.5,3.5 0 0,1 68.5,33.5 L68.5,74.5 A3.5,3.5 0 0,1 65,78 L43,78 A3.5,3.5 0 0,1 39.5,74.5 L39.5,33.5 A3.5,3.5 0 0,1 43,30 Z" />
+    <!-- Dynamic Island pill -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M49,33 L59,33 A2,2 0 0,1 61,35 L61,35 A2,2 0 0,1 59,37 L49,37 A2,2 0 0,1 47,35 L47,35 A2,2 0 0,1 49,33 Z" />
+    <!-- 2x2 iOS App squircles inside screen -->
+    <path
+        android:fillColor="#34C759"
+        android:pathData="M45,43 L51,43 A2,2 0 0,1 53,45 L53,51 A2,2 0 0,1 51,53 L45,53 A2,2 0 0,1 43,51 L43,45 A2,2 0 0,1 45,43 Z" />
+    <path
+        android:fillColor="#5AC8FA"
+        android:pathData="M57,43 L63,43 A2,2 0 0,1 65,45 L65,51 A2,2 0 0,1 63,53 L57,53 A2,2 0 0,1 55,51 L55,45 A2,2 0 0,1 57,43 Z" />
+    <path
+        android:fillColor="#FF9500"
+        android:pathData="M45,56 L51,56 A2,2 0 0,1 53,58 L53,64 A2,2 0 0,1 51,66 L45,66 A2,2 0 0,1 43,64 L43,58 A2,2 0 0,1 45,56 Z" />
+    <path
+        android:fillColor="#FF2D55"
+        android:pathData="M57,56 L63,56 A2,2 0 0,1 65,58 L65,64 A2,2 0 0,1 63,66 L57,66 A2,2 0 0,1 55,64 L55,58 A2,2 0 0,1 57,56 Z" />
+    <!-- Home bar pill -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,73 L60,73 A1.2,1.2 0 0,1 61.2,74.2 L61.2,74.2 A1.2,1.2 0 0,1 60,75.4 L48,75.4 A1.2,1.2 0 0,1 46.8,74.2 L46.8,74.2 A1.2,1.2 0 0,1 48,73 Z" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "OS 18 Launcher",
+  "description": "A complete iOS-style mobile OS launcher for Android featuring Lock Screen, Dynamic Island, Control Center, Slide-to-Answer Phone calls, Camera, Photos, Messages, Safari, Settings, and iOS-styled app icons for installed Android apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
